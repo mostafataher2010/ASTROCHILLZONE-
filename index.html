@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Astro Chill Zone</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Use Inter font family -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+        
+        /* Custom Configuration for Tailwind */
+        :root {
+            --color-green: #34D399; /* emerald-400 */
+            --color-blue: #60A5FA; /* blue-400 */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #000000; /* Deep Space Black */
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* --- Custom Animations --- */
+
+        /* 1. Introductory Text Animation */
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+        .fade-out {
+            animation: fadeOut 0.8s ease-in forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeOut {
+            from { opacity: 1; transform: translateY(0); }
+            to { opacity: 0; transform: translateY(-10px); }
+        }
+
+        /* 2. Button Glow Effects */
+        .btn-glow {
+            transition: all 0.3s ease;
+            box-shadow: 0 0 5px rgba(255, 255, 255, 0); /* Initial subtle shadow */
+        }
+        .btn-glow:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Green Button Glow */
+        .btn-green-glow:hover {
+            box-shadow: 0 0 20px var(--color-green), 0 0 40px var(--color-green);
+        }
+        /* Blue Button Glow */
+        .btn-blue-glow:hover {
+            box-shadow: 0 0 20px var(--color-blue), 0 0 40px var(--color-blue);
+        }
+
+        /* 3. Rainbow Text Animation for "Owner" */
+        .rainbow-text {
+            background: linear-gradient(120deg, #ff0000, #ff8c00, #ffff00, #00ff00, #00ffff, #0000ff, #8a2be2);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: rainbow 5s ease infinite;
+        }
+        @keyframes rainbow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* 4. Saturn Visual (CSS Background) */
+        .saturn-ring-bg {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #4f46e5 0%, #3730A3 60%); /* Saturn Body (Indigo) */
+            opacity: 0.15; /* Subtlety is key */
+            z-index: -1;
+        }
+        .saturn-ring-bg::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 500px; /* Larger than body */
+            height: 100px; /* Thickness */
+            border: 20px solid rgba(253, 230, 138, 0.2); /* Ring (Yellow/Gold) */
+            border-radius: 50%;
+            transform: translate(-50%, -50%) rotate(15deg);
+            box-shadow: 0 0 50px rgba(253, 230, 138, 0.4);
+            animation: spin 30s linear infinite;
+        }
+        @keyframes spin {
+            from { transform: translate(-50%, -50%) rotate(15deg) rotateZ(0deg); }
+            to { transform: translate(-50%, -50%) rotate(15deg) rotateZ(360deg); }
+        }
+    </style>
+</head>
+<body class="text-white">
+
+    <!-- Saturn Background Visual -->
+    <div class="saturn-ring-bg"></div>
+
+    <!-- 1. Introductory Text Sequence Container (Fixed position to center the text) -->
+    <div id="intro-container" class="fixed inset-0 flex items-center justify-center z-10 p-4">
+        <h1 id="fade-text" class="text-3xl sm:text-4xl md:text-5xl font-bold text-center opacity-0"></h1>
+    </div>
+
+    <!-- 2. Main Button Content (Initially hidden via opacity-0 and pointer-events-none) -->
+    <div id="main-content" class="w-full max-w-lg p-6 space-y-4 md:space-y-6 flex flex-col items-center opacity-0 pointer-events-none">
+        
+        <!-- Join WhatsApp Button (Green Glow) -->
+        <a href="https://chat.whatsapp.com/HZd2EWcJMlD9YOxAk1Ki7H?mode=wwt" target="_blank"
+           class="w-full py-4 text-center text-xl font-bold bg-emerald-600 rounded-xl hover:bg-emerald-500 transition-colors btn-glow btn-green-glow">
+            Join Group
+        </a>
+
+        <!-- Contact Button & Sub-menu -->
+        <div class="w-full">
+            <button id="contact-toggle"
+                    class="w-full py-4 text-center text-xl font-bold bg-gray-800 rounded-xl hover:bg-gray-700 transition-colors btn-glow">
+                Contact
+            </button>
+
+            <!-- Contact Sub-Menu (Hidden by default with h-0 and overflow-hidden) -->
+            <div id="contact-menu" class="h-0 overflow-hidden transition-all duration-500 ease-in-out mt-4 space-y-4">
+                
+                <!-- Warning Text (Appearing and Disappearing) -->
+                <p id="warning-text" class="text-sm text-red-400 font-semibold text-center mt-2 p-2 rounded-lg transition-opacity duration-300 opacity-0">
+                    CONTACT ONLY IF SOMEONE BROKE THE RULES OR SENT ANY VIOLENT STUFF OR TROUBLE JOINING OUR GROUP
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <!-- Owner Mohamed link -->
+                    <a href="https://wa.me/201065814983" target="_blank"
+                       class="flex-1 py-4 text-center text-lg font-bold bg-purple-700 rounded-xl hover:bg-purple-600 transition-colors btn-glow">
+                        <span class="rainbow-text text-2xl font-extrabold">Owner</span> Mohamed
+                    </a>
+
+                    <!-- Owner Mostafa link -->
+                    <a href="https://wa.me/qr/CBEGBUG2MU3KB1" target="_blank"
+                       class="flex-1 py-4 text-center text-lg font-bold bg-indigo-700 rounded-xl hover:bg-indigo-600 transition-colors btn-glow">
+                        <span class="rainbow-text text-2xl font-extrabold">Owner</span> Mostafa
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Join Discord Button (Blue Glow) -->
+        <a href="https://discord.gg/aMd78eQ8X" target="_blank"
+           class="w-full py-4 text-center text-xl font-bold bg-blue-600 rounded-xl hover:bg-blue-500 transition-colors btn-glow btn-blue-glow">
+            Join Discord
+        </a>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const messages = [
+                "WELCOME TO OUR NEW ASTRO CHILL ZONE🪐",
+                "WE RELEASED OUR NEW NOV 1 GROUP FOR YOU ALL",
+                "HERE YOU GO TO THE MAIN WEBSITE"
+            ];
+            let messageIndex = 0;
+            const textElement = document.getElementById('fade-text');
+            const mainContent = document.getElementById('main-content');
+            const introContainer = document.getElementById('intro-container');
+            const contactToggle = document.getElementById('contact-toggle');
+            const contactMenu = document.getElementById('contact-menu');
+            const warningText = document.getElementById('warning-text');
+            
+            const animationDuration = 800; // CSS animation duration in ms (0.8s for fade in/out)
+            const holdTime = 5000; // User-requested hold time (5s)
+
+            // --- Sequence Manager ---
+            function showNextMessage() {
+                if (messageIndex < messages.length) {
+                    // Set content and fade in
+                    textElement.textContent = messages[messageIndex];
+                    textElement.classList.add('fade-in');
+                    textElement.classList.remove('fade-out');
+
+                    // 1. Wait for the hold time (5s)
+                    setTimeout(() => {
+                        // 2. Start fade out animation
+                        textElement.classList.remove('fade-in');
+                        textElement.classList.add('fade-out');
+                        
+                        // 3. Wait for the fade out animation to complete before calling the next step
+                        setTimeout(() => {
+                            messageIndex++;
+                            showNextMessage(); // Loop to the next message
+                        }, animationDuration);
+
+                    }, holdTime);
+
+                } else {
+                    // Sequence finished: Show Main Content
+                    introContainer.classList.add('hidden'); // Hide the intro container entirely
+                    
+                    // Make the main content visible and interactive
+                    mainContent.classList.add('fade-in');
+                    mainContent.classList.remove('opacity-0', 'pointer-events-none');
+                }
+            }
+            
+            // --- Contact Menu Logic ---
+            let isContactOpen = false;
+            let warningInterval;
+
+            contactToggle.addEventListener('click', () => {
+                isContactOpen = !isContactOpen;
+
+                if (isContactOpen) {
+                    // Show menu by setting its height dynamically
+                    contactMenu.style.height = `${contactMenu.scrollHeight}px`;
+                    contactMenu.style.marginTop = '1rem';
+
+                    // Start warning text flash animation
+                    let isVisible = true;
+                    warningInterval = setInterval(() => {
+                        if (isVisible) {
+                            warningText.classList.remove('opacity-100');
+                            warningText.classList.add('opacity-0');
+                        } else {
+                            warningText.classList.remove('opacity-0');
+                            warningText.classList.add('opacity-100');
+                        }
+                        isVisible = !isVisible;
+                    }, 1500); // Appear/disappear every 1.5 seconds
+
+                } else {
+                    // Hide menu
+                    contactMenu.style.height = '0';
+                    contactMenu.style.marginTop = '0';
+
+                    // Stop warning text animation and hide it completely
+                    clearInterval(warningInterval);
+                    warningText.classList.remove('opacity-100');
+                    warningText.classList.add('opacity-0');
+                }
+            });
+
+            // Start the entire introductory sequence when the document is ready
+            showNextMessage();
+        });
+    </script>
+
+</body>
+</html>
+
